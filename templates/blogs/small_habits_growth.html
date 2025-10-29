@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}Small Habits, Big Growth{% endblock %}
+
+{% block content %}
+<section class="py-12">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <img src="{{ url_for('static', filename='images/small_habits_growth.jpg') }}" alt="Small Habits" class="rounded-xl w-full h-64 object-cover mb-6">
+      <h2 class="text-3xl font-bold text-green-800 mb-4">🌱 Small Habits, Big Growth</h2>
+      <p class="text-gray-700 leading-relaxed mb-3">
+        Real change doesn’t happen overnight. It’s built from small, consistent actions that shape who we become over time.
+      </p>
+      <p class="text-gray-700 leading-relaxed">
+        Start small — drink an extra glass of water, take a short walk, or write one line in a journal. Over time, these habits compound, bringing big growth and a stronger sense of well-being.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

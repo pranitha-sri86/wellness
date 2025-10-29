@@ -1,0 +1,100 @@
+{% extends "layout.html" %}
+
+{% block title %}Wellness Companion - Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="glass-card p-12 mb-8 text-center fade-in">
+    <div class="floating inline-block text-6xl mb-4">🌿</div>
+    <h1 class="text-5xl font-bold text-green-800 mb-4">Welcome to Wellness Companion</h1>
+    <p class="text-2xl text-gray-700 italic mb-6">"Your mental health journey begins with a single step."</p>
+    <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-8">
+        We're here to support you through life's challenges. Whether you need someone to talk to, 
+        guidance from a professional, or just a moment of mindfulness, we're here for you.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+        <a href="/chatbot" class="btn-primary px-8 py-4 text-white font-semibold rounded-full shadow-lg">
+            💬 Start AI Chat
+        </a>
+        <a href="/therapists" class="bg-white px-8 py-4 text-green-800 font-semibold rounded-full shadow-lg border-2 border-green-600 hover:bg-green-50 transition">
+            📅 Book a Session
+        </a>
+    </div>
+</div>
+
+<!-- Features Grid -->
+<div class="grid md:grid-cols-3 gap-6 mb-8">
+    <div class="glass-card p-6 text-center hover:scale-105 transition-transform">
+        <div class="text-5xl mb-4">🧘</div>
+        <h3 class="text-xl font-bold text-green-800 mb-2">Mindfulness & Meditation</h3>
+        <p class="text-gray-600">Learn techniques to calm your mind and find inner peace through guided practices.</p>
+    </div>
+
+    <div class="glass-card p-6 text-center hover:scale-105 transition-transform">
+        <div class="text-5xl mb-4">💚</div>
+        <h3 class="text-xl font-bold text-green-800 mb-2">Professional Support</h3>
+        <p class="text-gray-600">Connect with licensed therapists who specialize in various mental health areas.</p>
+    </div>
+
+    <div class="glass-card p-6 text-center hover:scale-105 transition-transform">
+        <div class="text-5xl mb-4">👥</div>
+        <h3 class="text-xl font-bold text-green-800 mb-2">Community Connection</h3>
+        <p class="text-gray-600">Share your story and find support in a safe, judgment-free community space.</p>
+    </div>
+</div>
+
+<!-- What We Offer -->
+<div class="glass-card p-8 mb-8">
+    <h2 class="text-3xl font-bold text-green-800 mb-6 text-center">How We Can Help You</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+        <div class="flex items-start space-x-4">
+            <span class="text-3xl">🤖</span>
+            <div>
+                <h4 class="font-semibold text-gray-800 mb-2">AI Mental Health Assistant</h4>
+                <p class="text-gray-600">Get instant support and guidance through our compassionate AI chatbot, available 24/7.</p>
+            </div>
+        </div>
+
+        <div class="flex items-start space-x-4">
+            <span class="text-3xl">🎯</span>
+            <div>
+                <h4 class="font-semibold text-gray-800 mb-2">Goal Tracking Dashboard</h4>
+                <p class="text-gray-600">Set personal wellness goals and track your progress on your mental health journey.</p>
+            </div>
+        </div>
+
+        <div class="flex items-start space-x-4">
+            <span class="text-3xl">📚</span>
+            <div>
+                <h4 class="font-semibold text-gray-800 mb-2">Educational Resources</h4>
+                <p class="text-gray-600">Access articles, tips, and success stories to empower your mental wellness.</p>
+            </div>
+        </div>
+
+        <div class="flex items-start space-x-4">
+            <span class="text-3xl">🏆</span>
+            <div>
+                <h4 class="font-semibold text-gray-800 mb-2">Daily Challenges</h4>
+                <p class="text-gray-600">Build healthy habits with daily mindfulness and self-care challenges.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="glass-card p-8 text-center bg-gradient-to-r from-green-100 to-blue-100">
+    <h2 class="text-3xl font-bold text-green-800 mb-4">Ready to Start Your Wellness Journey?</h2>
+    <p class="text-gray-700 mb-6 max-w-2xl mx-auto">
+        Taking the first step toward better mental health is an act of courage. 
+        We're here to walk alongside you every step of the way.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+        <a href="/dashboard" class="btn-primary px-8 py-3 text-white font-semibold rounded-full">
+            🎯 Set Your Goals
+        </a>
+        <a href="/challenges" class="bg-white px-8 py-3 text-green-800 font-semibold rounded-full shadow-lg border-2 border-green-600 hover:bg-green-50 transition">
+            🏆 Today's Challenge
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}Digital Detox{% endblock %}
+
+{% block content %}
+<section class="py-12">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <img src="{{ url_for('static', filename='images/digital_detox.jpg') }}" 
+           alt="Digital Detox" 
+           class="rounded-xl w-full h-64 object-cover mb-6">
+
+      <h2 class="text-3xl font-bold text-green-800 mb-4">🧘 The Power of a Digital Detox</h2>
+      <p class="text-gray-700 leading-relaxed mb-3">
+        Unplugging from technology for even a short while can work wonders for your focus, sleep, and emotional balance.
+        We spend hours scrolling, checking notifications, and multitasking online — often without realizing how it drains
+        our energy. A digital detox gives your mind a chance to reset, helping you feel present and calm again.
+      </p>
+      <p class="text-gray-700 leading-relaxed">
+        Start small. Try device-free mornings, or set a “no-screen” hour before bed. Replace that time with reading,
+        journaling, or mindful breathing. You’ll soon notice better sleep and a clearer head.
+        Remember — you don’t have to quit technology; just take time to reconnect with yourself beyond the screen.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

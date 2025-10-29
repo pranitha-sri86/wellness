@@ -1,0 +1,182 @@
+/* ---------- Blog Post Page Styles ---------- */
+
+.blog-post {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 20px 25px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  line-height: 1.7;
+  transition: all 0.3s ease;
+}
+
+.blog-banner {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 25px;
+}
+
+.blog-post h1 {
+  font-size: 2rem;
+  color: #2d2d2d;
+  margin-bottom: 10px;
+}
+
+.blog-intro {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 25px;
+  font-style: italic;
+}
+
+.blog-post p {
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+}
+
+.blog-post p:last-child {
+  margin-bottom: 0;
+}
+
+/* Hover glow for cards if reused */
+.blog-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* "Read →" link styling */
+.read-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #4b8f8c;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.read-link:hover {
+  color: #2e5c5a;
+  text-decoration: underline;
+}
+
+
+
+/* ---------- Blog Grid Layout ---------- */
+
+.blog-section {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.blog-title {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  color: #2e3b3a;
+  font-weight: 700;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+.blog-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  max-width: 360px;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.blog-card h3 {
+  font-size: 1.3rem;
+  margin: 15px 20px 8px;
+  color: #333;
+}
+
+.blog-card p {
+  margin: 0 20px 15px;
+  color: #555;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.blog-card .read-link {
+  display: inline-block;
+  margin: 0 20px 20px;
+  color: #4b8f8c;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.blog-card .read-link:hover {
+  color: #2e5c5a;
+  text-decoration: underline;
+}
+
+.blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+.goal {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.complete-btn {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.complete-btn:hover {
+  background: #45a049;
+}
+
+.progress-bar-container {
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 12px;
+  margin: 10px 0;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4CAF50, #8BC34A);
+  transition: width 0.4s ease;
+}

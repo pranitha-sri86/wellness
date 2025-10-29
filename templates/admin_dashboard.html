@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, {{ session.username }}!</p>
+
+    <h4 class="mt-4">Bookings</h4>
+    <table class="table table-bordered">
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Date</th></tr>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b[0] }}</td>
+            <td>{{ b[1] }}</td>
+            <td>{{ b[2] }}</td>
+            <td>{{ b[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h4 class="mt-5">Blog Posts</h4>
+    <ul>
+        {% for blog in blogs %}
+            <li>{{ blog[1] }}</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('logout') }}" class="btn btn-secondary mt-3">Logout</a>
+</div>
+{% endblock %}

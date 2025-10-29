@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block title %}How to Support a Friend with Anxiety{% endblock %}
+
+{% block content %}
+<section class="py-12">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <img src="{{ url_for('static', filename='images/support_a_friend.jpg') }}" alt="Support a Friend" class="rounded-xl w-full h-64 object-cover mb-6">
+      <h2 class="text-3xl font-bold text-green-800 mb-4">🤝 How to Support a Friend with Anxiety</h2>
+      <p class="text-gray-700 leading-relaxed mb-3">
+        When a friend is struggling with anxiety, your compassion can make a big difference. You don’t need to fix things — just be present.
+      </p>
+      <p class="text-gray-700 leading-relaxed">
+        Listen without judgment. Encourage them to talk to a therapist if needed. Offer simple acts of kindness like checking in or going on a calm walk together.
+        Sometimes, just knowing someone cares is the best support.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ post.title }} - Wellness Blog{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-10 fade-in">
+    <div class="glass-card p-8 mb-8 bg-gradient-to-r from-green-50 to-blue-50">
+        <h1 class="text-4xl font-bold text-green-800 mb-3">{{ post.title }}</h1>
+        <p class="text-gray-600 mb-2"><strong>Author:</strong> {{ post.author or "Wellness Team" }}</p>
+        <p class="text-gray-500 mb-6">📅 {{ post.created_at }}</p>
+        <hr class="mb-6">
+
+        <div class="text-gray-700 leading-relaxed whitespace-pre-line">
+            {{ post.full_content }}
+        </div>
+    </div>
+
+    <a href="{{ url_for('blog') }}" 
+       class="btn-primary px-6 py-3 text-white font-semibold rounded-full">← Back to Blog</a>
+</div>
+
+
+{% endblock %}
