@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block title %}Building a Calming Night Routine{% endblock %}
+
+{% block content %}
+<section class="py-12">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <img src="{{ url_for('static', filename='images/night_routine.jpg') }}" alt="Night Routine" class="rounded-xl w-full h-64 object-cover mb-6">
+      <h2 class="text-3xl font-bold text-green-800 mb-4">🌙 Building a Calming Night Routine</h2>
+      <p class="text-gray-700 leading-relaxed mb-3">
+        A peaceful night sets the stage for a better tomorrow. A calming bedtime routine helps your body and mind unwind naturally.
+      </p>
+      <p class="text-gray-700 leading-relaxed">
+        Dim your lights, avoid screens, and focus on relaxing activities like stretching, meditation, or gentle music.
+        Quality rest restores your balance and enhances your mental clarity for the next day.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

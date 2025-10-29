@@ -1,0 +1,157 @@
+{% extends "layout.html" %}
+
+{% block title %}Community Forum - Wellness Companion{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto">
+    <!-- Header -->
+    <div class="glass-card p-8 mb-6 text-center fade-in">
+        <span class="text-6xl inline-block mb-4">👥</span>
+        <h1 class="text-4xl font-bold text-green-800 mb-4">Community Forum</h1>
+        <p class="text-xl text-gray-600">A safe space to share, connect, and support each other</p>
+    </div>
+
+    <!-- Guidelines -->
+    <div class="glass-card p-6 mb-6 bg-gradient-to-r from-blue-50 to-green-50">
+        <h3 class="font-bold text-gray-800 mb-3 flex items-center">
+            <span class="text-2xl mr-2">ℹ️</span>
+            Community Guidelines
+        </h3>
+        <ul class="text-gray-600 text-sm space-y-1">
+            <li>• Be respectful and supportive of all members</li>
+            <li>• Protect your privacy - avoid sharing personal identifying information</li>
+            <li>• This is a judgment-free zone - everyone's experience is valid</li>
+            <li>• If you're in crisis, please call 988 immediately</li>
+        </ul>
+    </div>
+
+    <!-- Post Form -->
+    <div class="glass-card p-6 mb-6">
+        <h2 class="text-2xl font-bold text-green-800 mb-4">Share Your Thoughts</h2>
+        <form id="postForm" onsubmit="submitPost(event)">
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2" for="author">Display Name (optional)</label>
+                <input type="text" id="author" name="author" 
+                       class="w-full px-4 py-2 rounded-lg border-2 border-gray-300 focus:border-green-500 focus:outline-none"
+                       placeholder="Anonymous">
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2" for="postMessage">Your Message</label>
+                <textarea id="postMessage" name="message" rows="4" required
+                          class="w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:border-green-500 focus:outline-none"
+                          placeholder="Share your thoughts, experiences, or words of encouragement..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary px-6 py-3 text-white font-semibold rounded-full">
+                Post Message 💬
+            </button>
+        </form>
+    </div>
+
+    <!-- Posts Section -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-green-800 mb-4">Recent Posts</h2>
+        <div id="postsContainer" class="space-y-4">
+            {% if posts %}
+                {% for post in posts %}
+                <div class="glass-card p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-green-200 rounded-full p-2 text-xl">👤</div>
+                            <div>
+                                <p class="font-semibold text-gray-800">{{ post.author }}</p>
+                                <p class="text-gray-500 text-sm">{{ post.timestamp }}</p>
+                            </div>
+                        </div>
+                        <span class="text-gray-400">💚 {{ post.likes }}</span>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">{{ post.message }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="glass-card p-8 text-center">
+                    <p class="text-gray-500 text-lg">No posts yet. Be the first to share! 🌱</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Supportive Resources -->
+    <div class="glass-card p-6">
+        <h3 class="font-bold text-gray-800 mb-4">Need More Support?</h3>
+        <div class="grid md:grid-cols-3 gap-4">
+            <a href="/chatbot" class="bg-green-50 hover:bg-green-100 p-4 rounded-lg text-center transition">
+                <div class="text-3xl mb-2">🤖</div>
+                <p class="font-semibold text-gray-800">AI Chat</p>
+            </a>
+            <a href="/therapists" class="bg-blue-50 hover:bg-blue-100 p-4 rounded-lg text-center transition">
+                <div class="text-3xl mb-2">👨‍⚕️</div>
+                <p class="font-semibold text-gray-800">Book Therapist</p>
+            </a>
+            <a href="/blog" class="bg-purple-50 hover:bg-purple-100 p-4 rounded-lg text-center transition">
+                <div class="text-3xl mb-2">📚</div>
+                <p class="font-semibold text-gray-800">Read Articles</p>
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    async function submitPost(event) {
+        event.preventDefault();
+        
+        const formData = new FormData(event.target);
+        const data = {
+            author: formData.get('author') || 'Anonymous',
+            message: formData.get('message')
+        };
+
+        try {
+            const response = await fetch('/forum', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            
+            if (result.success) {
+                // Add the new post to the top
+                addPostToPage(result.post);
+                document.getElementById('postForm').reset();
+            }
+        } catch (error) {
+            console.error('Error submitting post:', error);
+            alert('There was an error posting your message. Please try again.');
+        }
+    }
+
+    function addPostToPage(post) {
+        const postsContainer = document.getElementById('postsContainer');
+        
+        const postDiv = document.createElement('div');
+        postDiv.className = 'glass-card p-6 hover:shadow-lg transition-shadow fade-in';
+        postDiv.innerHTML = `
+            <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-green-200 rounded-full p-2 text-xl">👤</div>
+                    <div>
+                        <p class="font-semibold text-gray-800">${post.author}</p>
+                        <p class="text-gray-500 text-sm">${post.timestamp}</p>
+                    </div>
+                </div>
+                <span class="text-gray-400">💚 ${post.likes}</span>
+            </div>
+            <p class="text-gray-700 leading-relaxed">${post.message}</p>
+        `;
+        
+        postsContainer.insertBefore(postDiv, postsContainer.firstChild);
+    }
+</script>
+{% endblock %}

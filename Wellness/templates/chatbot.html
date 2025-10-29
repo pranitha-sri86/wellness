@@ -1,0 +1,161 @@
+{% extends "layout.html" %}
+
+{% block title %}AI Chat - Wellness Companion{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="glass-card p-6 mb-6 text-center fade-in">
+        <span class="text-5xl inline-block mb-3">🤖</span>
+        <h1 class="text-3xl font-bold text-green-800 mb-2">AI Mental Health Assistant</h1>
+        <p class="text-gray-600">I'm here to listen and support you, 24/7</p>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="glass-card p-6 mb-4">
+        <div id="chatMessages" class="h-96 overflow-y-auto mb-4 space-y-4">
+            <!-- Welcome Message -->
+            <div class="flex items-start space-x-3">
+                <div class="bg-green-100 rounded-full p-2 text-2xl flex-shrink-0">🤖</div>
+                <div class="bg-green-50 rounded-lg p-4 max-w-md">
+                    <p class="text-gray-700">
+                        Hello! I'm your Wellness Companion AI assistant. I'm here to listen, support, and guide you.
+                        How are you feeling today?
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="flex space-x-3">
+            <input type="text" id="userInput" placeholder="Type your message here..." 
+                   class="flex-1 px-4 py-3 rounded-full border-2 border-green-300 focus:border-green-500 focus:outline-none"
+                   onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()" class="btn-primary px-6 py-3 text-white font-semibold rounded-full">
+                Send 💬
+            </button>
+        </div>
+    </div>
+     
+    <!-- Quick Topics -->
+    <div class="glass-card p-6">
+        <h3 class="font-semibold text-gray-800 mb-3">Quick Topics:</h3>
+        <div class="flex flex-wrap gap-2">
+            <button onclick="quickMessage('I feel stressed')" class="bg-green-100 hover:bg-green-200 px-4 py-2 rounded-full text-sm text-gray-700 transition">Feeling Stressed 😰</button>
+            <button onclick="quickMessage('I feel sad')" class="bg-blue-100 hover:bg-blue-200 px-4 py-2 rounded-full text-sm text-gray-700 transition">Feeling Sad 😢</button>
+            <button onclick="quickMessage('I feel anxious')" class="bg-purple-100 hover:bg-purple-200 px-4 py-2 rounded-full text-sm text-gray-700 transition">Feeling Anxious 😟</button>
+            <button onclick="quickMessage('I need help')" class="bg-red-100 hover:bg-red-200 px-4 py-2 rounded-full text-sm text-gray-700 transition">Need Help 🆘</button>
+            <button onclick="quickMessage('I feel happy')" class="bg-yellow-100 hover:bg-yellow-200 px-4 py-2 rounded-full text-sm text-gray-700 transition">Feeling Happy 😊</button>
+        </div>
+    </div>
+
+    <!-- Chat History -->
+    <div class="max-w-3xl mx-auto glass-card p-6">
+        <h2 class="text-2xl font-bold text-green-800 mb-4">Chat History 🗂️</h2>
+        {% for role, message, timestamp in chats %}
+            <div class="mb-3 {{ 'text-right' if role == 'user' else 'text-left' }}">
+                <div class="inline-block px-4 py-2 rounded-xl {{ 'bg-green-600 text-white' if role == 'user' else 'bg-green-50 text-gray-800' }}">
+                    <strong>{{ 'You' if role == 'user' else 'AI' }}:</strong> {{ message }}
+                </div>
+                <div class="text-xs text-gray-400">{{ timestamp }}</div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const chatMessages = document.getElementById('chatMessages');
+const userInput = document.getElementById('userInput');
+
+function addMessage(message, isUser = false, delay = 0) {
+    setTimeout(() => {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `flex items-start space-x-3 ${isUser ? 'justify-end' : ''}`;
+
+        if (isUser) {
+            messageDiv.innerHTML = `
+                <div class="bg-green-600 text-white rounded-2xl px-4 py-3 max-w-md shadow">${message}</div>
+                <div class="bg-gray-200 rounded-full p-2 text-2xl flex-shrink-0">👤</div>
+            `;
+        } else {
+            messageDiv.innerHTML = `
+                <div class="bg-green-100 rounded-full p-2 text-2xl flex-shrink-0 animate-bounce">🤖</div>
+                <div class="bg-green-50 rounded-2xl px-4 py-3 max-w-md text-gray-700 shadow">${message}</div>
+            `;
+        }
+
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, delay);
+}
+
+async function sendMessage() {
+    const message = userInput.value.trim();
+    if (!message) return;
+
+    addMessage(message, true);
+    userInput.value = '';
+
+    const typingDiv = document.createElement('div');
+    typingDiv.id = 'typing';
+    typingDiv.className = 'flex items-start space-x-3';
+    typingDiv.innerHTML = `
+        <div class="bg-green-100 rounded-full p-2 text-2xl flex-shrink-0">🤖</div>
+        <div class="bg-green-50 rounded-lg p-4 italic text-gray-500">typing...</div>
+    `;
+    chatMessages.appendChild(typingDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    try {
+        const response = await fetch('/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+        document.getElementById('typing').remove();
+        typeResponse(data.response);
+    } catch (error) {
+        document.getElementById('typing').remove();
+        addMessage("I'm sorry, I’m having trouble responding right now 💛");
+        console.error('Error:', error);
+    }
+}
+
+function typeResponse(text) {
+    let index = 0;
+    const responseDiv = document.createElement('div');
+    responseDiv.className = 'flex items-start space-x-3';
+    responseDiv.innerHTML = `
+        <div class="bg-green-100 rounded-full p-2 text-2xl flex-shrink-0">🤖</div>
+        <div class="bg-green-50 rounded-2xl px-4 py-3 max-w-md text-gray-700 shadow"></div>
+    `;
+    chatMessages.appendChild(responseDiv);
+    const textContainer = responseDiv.querySelector('div:last-child');
+
+    const interval = setInterval(() => {
+        if (index < text.length) {
+            textContainer.innerHTML += text.charAt(index);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            index++;
+        } else {
+            clearInterval(interval);
+        }
+    }, 25);
+}
+
+function quickMessage(msg) {
+    userInput.value = msg;
+    sendMessage();
+}
+
+function handleKeyPress(e) {
+    if (e.key === 'Enter') sendMessage();
+}
+
+userInput.focus();
+</script>
+{% endblock %}

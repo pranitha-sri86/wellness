@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block title %}Why We Overthink — and How to Stop{% endblock %}
+
+{% block content %}
+<section class="py-12">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <img src="{{ url_for('static', filename='images/why_overthinking.jpg') }}" alt="Why We Overthink" class="rounded-xl w-full h-64 object-cover mb-6">
+      <h2 class="text-3xl font-bold text-green-800 mb-4">💭 Why We Overthink — and How to Stop</h2>
+      <p class="text-gray-700 leading-relaxed mb-3">
+        Overthinking keeps our minds in a constant loop of "what-ifs." It drains energy and steals peace. Understanding this pattern is the first step to breaking it.
+      </p>
+      <p class="text-gray-700 leading-relaxed">
+        When you notice your thoughts spiraling, pause and breathe deeply. Write down your worries, then ask — “Can I do something about this now?” If not, let it go for later. Calm grows with awareness.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

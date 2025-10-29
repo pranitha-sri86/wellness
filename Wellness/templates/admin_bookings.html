@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block title %}Bookings - Admin{% endblock %}
+{% block content %}
+<div class="max-w-5xl mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-4">All Bookings</h1>
+    <table class="w-full table-auto border-collapse">
+        <thead>
+            <tr class="text-left bg-gray-100">
+                <th class="p-3">ID</th>
+                <th class="p-3">Therapist</th>
+                <th class="p-3">Name</th>
+                <th class="p-3">Email</th>
+                <th class="p-3">Booking Date & Time</th>
+                <th class="p-3">Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr class="border-t">
+                <td class="p-3">{{ b.id }}</td>
+                <td class="p-3">{{ b.therapist }}</td>
+                <td class="p-3">{{ b.name }}</td>
+                <td class="p-3">{{ b.email }}</td>
+                <td class="p-3">{{ b.datetime }}</td>
+                <td class="p-3">{{ b.created_at }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="p-4 text-center">No bookings yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

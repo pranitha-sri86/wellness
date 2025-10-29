@@ -1,0 +1,77 @@
+{% extends "layout.html" %}
+
+{% block title %}Wellness Reads{% endblock %}
+
+{% block content %}
+<section class="blog-section py-10">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-semibold text-center mb-10 text-green-800 flex items-center justify-center gap-2">
+      <span>🍃</span> Explore More Wellness Reads
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Blog 1 -->
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col">
+        <img src="{{ url_for('static', filename='images/digital_detox.jpg') }}" alt="Digital Detox" class="h-48 w-full object-cover">
+        <div class="p-5 flex flex-col flex-grow">
+          <h3 class="text-lg font-semibold mb-2 text-green-900">🧘 The Power of a Digital Detox</h3>
+          <p class="text-gray-600 flex-grow">Disconnect to reconnect — learn how taking breaks from screens can refresh your mind and focus.</p>
+          <a href="{{ url_for('blog_page', blog_name='digital_detox') }}" class="text-green-700 font-semibold hover:underline mt-3">Read →</a>
+        </div>
+      </div>
+
+      <!-- Blog 2 -->
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col">
+        <img src="{{ url_for('static', filename='images/art_of_doing_nothing.jpg') }}" alt="Art of Doing Nothing" class="h-48 w-full object-cover">
+        <div class="p-5 flex flex-col flex-grow">
+          <h3 class="text-lg font-semibold mb-2 text-green-900">🌼 The Art of Doing Nothing</h3>
+          <p class="text-gray-600 flex-grow">Learn the simple joy of slowing down — and why rest is essential for mental clarity and creativity.</p>
+          <a href="{{ url_for('blog_page', blog_name='art_of_doing_nothing') }}" class="text-green-700 font-semibold hover:underline mt-3">Read →</a>
+        </div>
+      </div>
+
+      <!-- Blog 3 -->
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col">
+        <img src="{{ url_for('static', filename='images/why_overthinking.jpg') }}" alt="Overthinking" class="h-48 w-full object-cover">
+        <div class="p-5 flex flex-col flex-grow">
+          <h3 class="text-lg font-semibold mb-2 text-green-900">💭 Why We Overthink — and How to Stop</h3>
+          <p class="text-gray-600 flex-grow">Understand the roots of overthinking and practical steps to quiet your mind.</p>
+          <a href="{{ url_for('blog_page', blog_name='why_overthinking') }}" class="text-green-700 font-semibold hover:underline mt-3">Read →</a>
+        </div>
+      </div>
+
+      <!-- Blog 4 -->
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col">
+        <img src="{{ url_for('static', filename='images/support_a_friend.jpg') }}" alt="Support a Friend" class="h-48 w-full object-cover">
+        <div class="p-5 flex flex-col flex-grow">
+          <h3 class="text-lg font-semibold mb-2 text-green-900">🤝 How to Support a Friend with Anxiety</h3>
+          <p class="text-gray-600 flex-grow">Simple ways to be there for someone you care about — with empathy and understanding.</p>
+          <a href="{{ url_for('blog_page', blog_name='support_a_friend') }}" class="text-green-700 font-semibold hover:underline mt-3">Read →</a>
+        </div>
+      </div>
+
+      <!-- Blog 5 -->
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col">
+        <img src="{{ url_for('static', filename='images/small_habits_growth.jpg') }}" alt="Small Habits" class="h-48 w-full object-cover">
+        <div class="p-5 flex flex-col flex-grow">
+          <h3 class="text-lg font-semibold mb-2 text-green-900">🌱 Small Habits, Big Growth</h3>
+          <p class="text-gray-600 flex-grow">How small, consistent habits can build lasting change in your mental and emotional well-being.</p>
+          <a href="{{ url_for('blog_page', blog_name='small_habits_growth') }}" class="text-green-700 font-semibold hover:underline mt-3">Read →</a>
+        </div>
+      </div>
+
+      <!-- Blog 6 -->
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col">
+        <img src="{{ url_for('static', filename='images/night_routine.jpg') }}" alt="Night Routine" class="h-48 w-full object-cover">
+        <div class="p-5 flex flex-col flex-grow">
+          <h3 class="text-lg font-semibold mb-2 text-green-900">🌙 Building a Calming Night Routine</h3>
+          <p class="text-gray-600 flex-grow">End your day with peace — create a soothing routine for better sleep and self-care.</p>
+          <a href="{{ url_for('blog_page', blog_name='night_routine') }}" class="text-green-700 font-semibold hover:underline mt-3">Read →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}
